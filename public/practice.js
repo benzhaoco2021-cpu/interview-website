@@ -21,16 +21,51 @@ function saveHistory(history) {
     localStorage.setItem('interviewHistory', JSON.stringify(history));
 }
 
-function renderSidebar() {
-    const history = loadHistory();
+// Holds whatever history is currently displayed in the sidebar
+let sidebarHistory = [];
+
+async function renderSidebar() {
     const list = document.getElementById('sidebar-list');
 
-    if (history.length === 0) {
+    // Decide source: database if logged in, localStorage if not
+    const { data: { session } } = await sb.auth.getSession();
+
+    if (session) {
+        // Logged in → load from database
+        try {
+            const { data, error } = await sb
+                .from('interviews')
+                .select('*')
+                .eq('user_id', session.user.id)
+                .order('created_at', { ascending: true });
+
+            if (error) throw error;
+
+            // Map database rows into the same shape the sidebar expects
+            sidebarHistory = (data || []).map(row => ({
+                type: row.type,
+                title: row.title,
+                date: row.created_at,
+                context: row.context,
+                history: row.history,
+                scores: row.scores,
+                avgScore: row.avg_score
+            }));
+        } catch (err) {
+            console.error('Could not load history from database:', err);
+            sidebarHistory = [];
+        }
+    } else {
+        // Logged out → use localStorage
+        sidebarHistory = loadHistory();
+    }
+
+    if (sidebarHistory.length === 0) {
         list.innerHTML = '<div class="sidebar-empty">No interviews yet.<br>Start one to see history!</div>';
         return;
     }
 
-    list.innerHTML = history.map((item, index) => {
+    list.innerHTML = sidebarHistory.map((item, index) => {
         const icons = { tech: '💻', college: '🎓', job: '💼' };
         const icon = icons[item.type] || '🎯';
         const date = new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -49,8 +84,7 @@ function renderSidebar() {
 }
 
 function reviewInterview(index) {
-    const history = loadHistory();
-    const reversed = [...history].reverse();
+    const reversed = [...sidebarHistory].reverse();
     const item = reversed[index];
 
     hideAll();
@@ -466,4 +500,10 @@ async function saveToDatabase(session) {
     }
 }
 
+// Wait for auth to be ready, then render the sidebar
+sb.auth.onAuthStateChange(() => {
+    renderSidebar();
+});
+
+// Also render once on load (covers the logged-out case)
 renderSidebar();
