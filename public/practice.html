@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice — Interview.ai</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="practice.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">i</div>
+                <div class="logo-text">Interview<span>.ai</span></div>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="pricing.html" class="btn-primary">Upgrade to Pro</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- App Layout -->
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+       <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="new-interview-btn" onclick="startNewInterview()">
+                    <span>✏️</span> New Interview
+                </button>
+            </div>
+            <div class="sidebar-section-title">Recent Interviews</div>
+            <div class="sidebar-list" id="sidebar-list">
+                <div class="sidebar-empty">No interviews yet.<br>Start one to see history!</div>
+            </div>
+            <div class="sidebar-user" id="sidebar-user">
+                <div class="sidebar-user-avatar" id="sidebar-avatar">?</div>
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-name" id="sidebar-username">Guest</div>
+                    <div class="sidebar-user-plan" id="sidebar-plan">Free Plan</div>
+                </div>
+                <a href="account.html" class="sidebar-user-settings">⚙️</a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+
+            <!-- Survey Section -->
+            <div id="survey" class="card">
+
+                <!-- Progress Bar -->
+                <div class="survey-progress">
+                    <div class="survey-progress-step active" id="prog-1">1</div>
+                    <div class="survey-progress-line" id="line-1"></div>
+                    <div class="survey-progress-step" id="prog-2">2</div>
+                    <div class="survey-progress-line" id="line-2"></div>
+                    <div class="survey-progress-step" id="prog-3">3</div>
+                    <div class="survey-progress-line" id="line-3"></div>
+                    <div class="survey-progress-step" id="prog-4">4</div>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="step-section" id="step1">
+                    <h3>What type of interview do you want to practice?</h3>
+                    <p class="step-subtitle">Choose the interview type that matches your goal</p>
+                    <div class="type-options">
+                        <button class="type-btn" onclick="selectType('tech')">
+                            <div class="type-icon">💻</div>
+                            <div class="type-info">
+                                <div class="type-name">Tech Interview</div>
+                                <div class="type-desc">Software engineering roles at top companies</div>
+                            </div>
+                            <div class="type-arrow">→</div>
+                        </button>
+                        <button class="type-btn" onclick="selectType('college')">
+                            <div class="type-icon">🎓</div>
+                            <div class="type-info">
+                                <div class="type-name">College Admissions</div>
+                                <div class="type-desc">Prepare for your dream school interview</div>
+                            </div>
+                            <div class="type-arrow">→</div>
+                        </button>
+                        <button class="type-btn" onclick="selectType('job')">
+                            <div class="type-icon">💼</div>
+                            <div class="type-info">
+                                <div class="type-name">Job Interview</div>
+                                <div class="type-desc">Any industry, any position</div>
+                            </div>
+                            <div class="type-arrow">→</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-section hidden" id="step2">
+                    <h3 id="step2-question"></h3>
+                    <p class="step-subtitle" id="step2-subtitle"></p>
+                    <input type="text" id="detail1" placeholder="Type your answer..." class="input-field">
+                    <div class="step-buttons">
+                        <button class="btn-back" onclick="goBack(1)">← Back</button>
+                        <button class="btn-primary" onclick="goToStep3()">Next →</button>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-section hidden" id="step3">
+                    <h3 id="step3-question"></h3>
+                    <p class="step-subtitle" id="step3-subtitle"></p>
+                    <input type="text" id="detail2" placeholder="Type your answer..." class="input-field">
+                    <div class="step-buttons">
+                        <button class="btn-back" onclick="goBack(2)">← Back</button>
+                        <button class="btn-primary" onclick="goToStep4()">Next →</button>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-section hidden" id="step4">
+                    <h3 id="step4-question"></h3>
+                    <p class="step-subtitle" id="step4-subtitle"></p>
+                    <div class="step-buttons-top">
+                        <button class="btn-back" onclick="goBack(3)">← Back</button>
+                    </div>
+                    <div class="options" id="step4-options"></div>
+                </div>
+
+            </div>
+
+            <!-- Loading Section -->
+            <div id="loading" class="card hidden">
+                <div class="loading-inner">
+                    <div class="spinner"></div>
+                    <h3>Setting up your interview...</h3>
+                    <p>Generating tailored questions just for you</p>
+                </div>
+            </div>
+
+            <!-- Interview Section -->
+            <div id="interview" class="hidden">
+                <div class="interview-card">
+                    <div class="interview-header">
+                        <div class="interview-title-row">
+                            <h2 id="interview-title"></h2>
+                            <span class="interview-badge">Live Interview</span>
+                        </div>
+                        <div class="progress">
+                            <span id="progress-text">Question 1 of 5</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                            <span id="progress-percent">20%</span>
+                        </div>
+                    </div>
+                    <div class="chat-container" id="chat-container"></div>
+                    <div class="answer-box" id="answer-box">
+                        <textarea id="answer-input" placeholder="Type your answer here... (Press ⌘ + Enter to submit)" rows="4"></textarea>
+                        <div class="answer-actions">
+                            <span class="answer-hint">⌘ + Enter to submit</span>
+                            <button class="btn-primary" onclick="submitAnswer()" id="submit-btn">Submit Answer →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review Section -->
+            <div id="review" class="hidden">
+                <div class="interview-card">
+                    <div class="interview-header">
+                        <div class="interview-title-row">
+                            <h2 id="review-title"></h2>
+                            <span class="review-badge">Past Interview</span>
+                        </div>
+                        <div class="review-meta" id="review-meta"></div>
+                    </div>
+                    <div class="chat-container" id="review-container"></div>
+                </div>
+            </div>
+
+            <!-- Complete Section -->
+            <div id="complete" class="card hidden">
+                <div class="complete-inner">
+                    <div class="complete-icon">🎉</div>
+                    <h2>Interview Complete!</h2>
+                    <p>Great job finishing all 5 questions! Keep practicing to improve your score.</p>
+                    <div class="complete-actions">
+                        <button class="btn-primary" onclick="startNewInterview()">Practice Again →</button>
+                        <a href="index.html" class="btn-secondary">Back to Home</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paywall Section -->
+            <div id="paywall" class="card hidden">
+                <div class="paywall-inner">
+                    <div class="paywall-icon">🔒</div>
+                    <h2>You've used all 3 free interviews today!</h2>
+                    <p class="subtitle">Come back tomorrow for 3 more free interviews, or upgrade to Pro for unlimited access!</p>
+                    <div class="paywall-features">
+                        <div class="paywall-feature">✅ Unlimited interviews every day</div>
+                        <div class="paywall-feature">✅ Add the bot to your own Discord server</div>
+                        <div class="paywall-feature">✅ Priority support</div>
+                        <div class="paywall-feature">✅ One time payment — no subscription!</div>
+                    </div>
+                    <a href="pricing.html" class="btn-primary">Upgrade to Pro — $5.99 →</a>
+                    <p class="paywall-free">Or <a href="#" onclick="startNewInterview()">come back tomorrow</a> for free interviews</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="practice.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const sb = window.supabase.createClient(
+            'https://fnkbzqdajolhhjbebdcr.supabase.co',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZua2J6cWRham9saGhqYmViZGNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxODU0MTYsImV4cCI6MjA5NTc2MTQxNn0.W_Mf6P3IGpgRy_0fKIGmvX6Px3RfBBxeak72XDyVt9A'
+        );
+
+        sb.auth.getSession().then(({ data: { session } }) => {
+            const authBtn = document.getElementById('nav-auth-btn');
+            const upgradeBtn = document.getElementById('nav-upgrade-btn');
+            if (session) {
+                const username = session.user.email.split('@')[0];
+
+                // Update navbar
+                authBtn.textContent = '👤 ' + username;
+                authBtn.href = 'account.html';
+                authBtn.style.fontWeight = '600';
+                authBtn.style.color = '#00875A';
+
+                // Update sidebar
+                document.getElementById('sidebar-avatar').textContent = username[0].toUpperCase();
+                document.getElementById('sidebar-username').textContent = username;
+                document.getElementById('sidebar-plan').textContent = 'Free Plan';
+                document.getElementById('sidebar-user').onclick = () => window.location.href = 'account.html';
+            } else {
+                upgradeBtn.style.display = 'none';
+                document.getElementById('sidebar-username').textContent = 'Guest';
+                document.getElementById('sidebar-plan').textContent = 'Not signed in';
+                document.getElementById('sidebar-user').onclick = () => window.location.href = 'auth.html';
+            }
+        });
+    </script>
+</body>
+</html>

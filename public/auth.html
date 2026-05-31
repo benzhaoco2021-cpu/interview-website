@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In — Interview.ai</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">i</div>
+                <div class="logo-text">Interview<span>.ai</span></div>
+            </a>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+
+        <!-- Sign In -->
+        <div class="auth-card" id="signin-card" style="display:flex;flex-direction:column;">
+            <div class="auth-header">
+                <div class="auth-icon">👋</div>
+                <h2>Welcome back</h2>
+                <p>Sign in to your Interview.ai account</p>
+            </div>
+            <div class="auth-body">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signin-email" placeholder="you@example.com" class="input-field">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signin-password" placeholder="••••••••" class="input-field">
+                </div>
+                <div id="signin-error" class="auth-error" style="display:none;"></div>
+                <button class="btn-primary auth-btn" onclick="signIn()">Sign in →</button>
+            </div>
+            <div class="auth-footer">
+                Don't have an account? <a href="#" onclick="showSignUp(); return false;">Sign up free</a>
+            </div>
+        </div>
+
+        <!-- Sign Up -->
+        <div class="auth-card" id="signup-card" style="display:none;flex-direction:column;">
+            <div class="auth-header">
+                <div class="auth-icon">🚀</div>
+                <h2>Create your account</h2>
+                <p>Start practicing for free today</p>
+            </div>
+            <div class="auth-body">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signup-email" placeholder="you@example.com" class="input-field">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signup-password" placeholder="Min 6 characters" class="input-field">
+                </div>
+                <div id="signup-error" class="auth-error" style="display:none;"></div>
+                <div id="signup-success" class="auth-success" style="display:none;"></div>
+                <button class="btn-primary auth-btn" onclick="signUp()">Create account →</button>
+            </div>
+            <div class="auth-footer">
+                Already have an account? <a href="#" onclick="showSignIn(); return false;">Sign in</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const sb = window.supabase.createClient(
+            'https://fnkbzqdajolhhjbebdcr.supabase.co',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZua2J6cWRham9saGhqYmViZGNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxODU0MTYsImV4cCI6MjA5NTc2MTQxNn0.W_Mf6P3IGpgRy_0fKIGmvX6Px3RfBBxeak72XDyVt9A'
+        );
+
+        function showSignUp() {
+            document.getElementById('signin-card').style.display = 'none';
+            document.getElementById('signup-card').style.display = 'flex';
+        }
+
+        function showSignIn() {
+            document.getElementById('signup-card').style.display = 'none';
+            document.getElementById('signin-card').style.display = 'flex';
+        }
+
+        async function signIn() {
+            const email = document.getElementById('signin-email').value.trim();
+            const password = document.getElementById('signin-password').value;
+
+            if (!email || !password) {
+                showError('signin-error', 'Please fill in all fields');
+                return;
+            }
+
+            const btn = document.querySelector('#signin-card .auth-btn');
+            btn.textContent = 'Signing in...';
+            btn.disabled = true;
+
+            const { error } = await sb.auth.signInWithPassword({ email, password });
+
+            if (error) {
+                showError('signin-error', error.message);
+                btn.textContent = 'Sign in →';
+                btn.disabled = false;
+            } else {
+                window.location.href = 'practice.html';
+            }
+        }
+
+        async function signUp() {
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value;
+
+            if (!email || !password) {
+                showError('signup-error', 'Please fill in all fields');
+                return;
+            }
+
+            if (password.length < 6) {
+                showError('signup-error', 'Password must be at least 6 characters');
+                return;
+            }
+
+            const btn = document.querySelector('#signup-card .auth-btn');
+            btn.textContent = 'Creating account...';
+            btn.disabled = true;
+
+            const { error } = await sb.auth.signUp({ email, password });
+
+            if (error) {
+                showError('signup-error', error.message);
+                btn.textContent = 'Create account →';
+                btn.disabled = false;
+            } else {
+                document.getElementById('signup-error').style.display = 'none';
+                const successEl = document.getElementById('signup-success');
+                successEl.textContent = '✅ Check your email to confirm your account!';
+                successEl.style.display = 'block';
+                btn.textContent = 'Create account →';
+                btn.disabled = false;
+            }
+        }
+
+        function showError(id, message) {
+            const el = document.getElementById(id);
+            el.textContent = message;
+            el.style.display = 'block';
+        }
+
+        sb.auth.getSession().then(({ data: { session } }) => {
+            if (session) window.location.href = 'practice.html';
+        });
+    </script>
+
+</body>
+</html>

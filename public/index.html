@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview.ai — Practice Makes Perfect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">i</div>
+                <div class="logo-text">Interview<span>.ai</span></div>
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="auth.html" id="nav-auth-btn">Sign in</a>
+                <a href="practice.html" class="btn-primary">Practice Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-left">
+            <div class="hero-badge">✨ Powered by Claude AI</div>
+            <h1>Stop winging it.<br><span>Ace your interview.</span></h1>
+            <p>Practice real interview questions tailored to your role, company, and experience level — powered by AI.</p>
+            <div class="hero-buttons">
+                <a href="practice.html" class="btn-primary">Try it free →</a>
+                <a href="https://discord.gg/Puc95P7f" class="btn-secondary">Join Discord</a>
+            </div>
+            <div class="hero-social-proof">
+                <div class="hero-avatars">
+                    <div class="avatar" style="background:#00875A">JK</div>
+                    <div class="avatar" style="background:#0070F3">SM</div>
+                    <div class="avatar" style="background:#7C3AED">AR</div>
+                    <div class="avatar" style="background:#FF6B35">TL</div>
+                </div>
+                <div class="hero-social-text">
+                    <div class="hero-stars">⭐⭐⭐⭐⭐</div>
+                    <div>Loved by students and job seekers</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-mockup">
+                <div class="mockup-header">
+                    <div class="mockup-dots">
+                        <div class="mockup-dot red"></div>
+                        <div class="mockup-dot yellow"></div>
+                        <div class="mockup-dot green"></div>
+                    </div>
+                    <div class="mockup-title">💻 Software Engineer at Google</div>
+                    <div class="mockup-badge">Live</div>
+                </div>
+                <div class="mockup-body">
+                    <div class="mockup-bubble bot">Question 1 of 5: Design a system that can handle 1 million requests per second. Walk me through your approach.</div>
+                    <div class="mockup-bubble user">I'd start with a load balancer to distribute traffic, then use horizontal scaling with multiple server instances...</div>
+                    <div class="mockup-bubble feedback">
+                        ✅ Strong architectural thinking<br>
+                        💡 Consider mentioning caching layer<br>
+                        ⭐ Score: 8/10
+                    </div>
+                    <div class="mockup-bubble bot">Question 2 of 5: Tell me about a time you had to make a difficult technical decision under pressure.</div>
+                    <div class="mockup-typing">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+                <div class="mockup-footer">
+                    <div class="mockup-input">Type your answer...</div>
+                    <button class="mockup-send">→</button>
+                </div>
+            </div>
+            <div class="mockup-floating-card card1">
+                <div class="floating-icon">🎓</div>
+                <div>
+                    <div class="floating-title">Sarah got into MIT!</div>
+                    <div class="floating-sub">College Admissions · 9.2/10</div>
+                </div>
+            </div>
+            <div class="mockup-floating-card card2">
+                <div class="floating-icon">💼</div>
+                <div>
+                    <div class="floating-title">James landed Google!</div>
+                    <div class="floating-sub">Tech Interview · 8.8/10</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2>Everything you need to prepare</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💻</div>
+                <h3>Tech Interviews</h3>
+                <p>Practice for software engineering roles at top companies like Google, Meta, and Amazon with realistic technical questions.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎓</div>
+                <h3>College Admissions</h3>
+                <p>Prepare for college interviews tailored to your dream school, major, and personal strengths.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💼</div>
+                <h3>Job Interviews</h3>
+                <p>Practice for any job in any industry with personalized questions and real world feedback.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>Detailed Feedback</h3>
+                <p>Get strengths, areas to improve, a pro tip, and a score out of 10 after every single answer.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI Powered</h3>
+                <p>Powered by Claude AI to generate hyper realistic questions tailored to your exact situation.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>Discord Bot</h3>
+                <p>Practice directly in Discord with your friends or study groups — no extra app needed.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h2>What people are saying</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p>"I used this to prep for my Google interview and got the offer! The questions were surprisingly close to what they actually asked me."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">JK</div>
+                    <div>
+                        <div class="testimonial-name">James K.</div>
+                        <div class="testimonial-role">Software Engineer at Google</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p>"The feedback after each answer is incredibly detailed. It helped me realize I wasn't using the STAR method properly. Got into my dream school!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">SM</div>
+                    <div>
+                        <div class="testimonial-name">Sarah M.</div>
+                        <div class="testimonial-role">Student at MIT</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p>"Way better than practicing with friends. The AI actually gives you honest feedback instead of just saying 'great job'. Landed my marketing role!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">AR</div>
+                    <div>
+                        <div class="testimonial-name">Alex R.</div>
+                        <div class="testimonial-role">Marketing Manager at Spotify</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-it-works" id="how-it-works">
+        <h2>How it works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Pick your interview type</h3>
+                <p>Choose between tech, college admissions, or job interviews to get started.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Tell us about your goal</h3>
+                <p>Enter your target role, company, and experience level so we can tailor every question.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Practice and get feedback</h3>
+                <p>Answer 5 real interview questions and get detailed AI feedback and tips on each answer.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Get your overall score</h3>
+                <p>Receive a full performance summary with your average score and top areas to improve.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    Is it really free? <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Yes! You get 3 free interviews per day on the website, forever. The Discord bot is completely free and unlimited. You only need to upgrade if you want unlimited website interviews or want to add the bot to your own server.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    How is this different from just Googling interview questions? <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Google gives you generic questions. We give you questions tailored to your exact role, company, and experience level. Plus you get real AI feedback on your answers — not just a list of questions with no guidance.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    What types of interviews can I practice? <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    You can practice tech/software engineering interviews, college admissions interviews, and general job interviews. Each type has tailored questions based on your specific role, company, and experience level.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    How does the AI feedback work? <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    After each answer you get a detailed breakdown including your strengths, areas to improve, a pro tip you can use immediately, and a score out of 10. At the end of 5 questions you get an overall performance summary.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    Is the $5.99 a subscription? <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Nope! It's a one time payment. Pay once and get unlimited interviews and the ability to add the bot to your own Discord server forever. No recurring charges, no surprises.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>Ready to ace your interview?</h2>
+        <p>Start practicing for free — no account needed.</p>
+        <a href="practice.html" class="btn-primary">Start practicing now →</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Built with ❤️ by Ben Zhao · <a href="https://discord.gg/Puc95P7f">Join Discord</a></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const sb = window.supabase.createClient(
+            'https://fnkbzqdajolhhjbebdcr.supabase.co',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZua2J6cWRham9saGhqYmViZGNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxODU0MTYsImV4cCI6MjA5NTc2MTQxNn0.W_Mf6P3IGpgRy_0fKIGmvX6Px3RfBBxeak72XDyVt9A'
+        );
+
+        sb.auth.getSession().then(({ data: { session } }) => {
+            const authBtn = document.getElementById('nav-auth-btn');
+            if (session) {
+                const username = session.user.email.split('@')[0];
+                authBtn.innerHTML = `<div style="display:flex;align-items:center;gap:8px;"><div style="width:28px;height:28px;background:#00875A;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:'Inter',sans-serif;">${username[0].toUpperCase()}</div><span style="font-size:15px;color:#0a0a0a;font-family:'Inter',sans-serif;font-weight:500;">${username}</span></div>`;
+                authBtn.href = 'account.html';
+            }
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), index * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.feature-card, .step').forEach(el => observer.observe(el));
+
+        function toggleFAQ(btn) {
+            const item = btn.parentElement;
+            const answer = item.querySelector('.faq-answer');
+            const icon = btn.querySelector('.faq-icon');
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(i => {
+                i.classList.remove('open');
+                i.querySelector('.faq-answer').style.maxHeight = null;
+                i.querySelector('.faq-icon').textContent = '+';
+            });
+            if (!isOpen) {
+                item.classList.add('open');
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+                icon.textContent = '×';
+            }
+        }
+    </script>
+
+</body>
+</html>

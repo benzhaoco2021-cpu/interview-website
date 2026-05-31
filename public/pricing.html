@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing — Interview.ai</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pricing.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">i</div>
+                <div class="logo-text">Interview<span>.ai</span></div>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="practice.html">Practice</a>
+                <a href="auth.html" id="nav-auth-btn">Sign in</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pricing-container">
+        <div class="pricing-header">
+            <h1>Simple, honest pricing</h1>
+            <p>One time payment. No subscriptions. No hidden fees.</p>
+        </div>
+
+        <div class="pricing-grid">
+
+            <div class="pricing-card">
+                <div class="plan-name">Free</div>
+                <div class="plan-price">$0</div>
+                <div class="plan-description">Perfect for trying it out</div>
+                <ul class="plan-features">
+                    <li>✅ 3 interviews per day</li>
+                    <li>✅ All interview types</li>
+                    <li>✅ AI powered feedback</li>
+                    <li>✅ Join our Discord community</li>
+                    <li>❌ Add bot to your server</li>
+                    <li>❌ Unlimited interviews</li>
+                </ul>
+                <a href="practice.html" class="btn-secondary">Get started free</a>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="plan-badge">Most Popular</div>
+                <div class="plan-name">Pro</div>
+                <div class="plan-price">$5.99</div>
+                <div class="plan-description">One time payment forever</div>
+                <ul class="plan-features">
+                    <li>✅ Unlimited interviews</li>
+                    <li>✅ All interview types</li>
+                    <li>✅ AI powered feedback</li>
+                    <li>✅ Join our Discord community</li>
+                    <li>✅ Add bot to your own server</li>
+                    <li>✅ Priority support</li>
+                </ul>
+                <button class="btn-primary" onclick="showComingSoon()">Get Pro — $5.99 →</button>
+            </div>
+
+        </div>
+
+        <div id="modal" class="modal hidden">
+            <div class="modal-card">
+                <div class="modal-icon">🚀</div>
+                <h2>Coming Soon!</h2>
+                <p>We're working on payments! Join our Discord to get notified when Pro launches and get an exclusive early bird discount!</p>
+                <a href="https://discord.gg/Puc95P7f" class="btn-primary">Join Discord →</a>
+                <button onclick="closeModal()" class="modal-maybe-later">Maybe later</button>
+            </div>
+        </div>
+
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const sb = window.supabase.createClient(
+            'https://fnkbzqdajolhhjbebdcr.supabase.co',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZua2J6cWRham9saGhqYmViZGNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxODU0MTYsImV4cCI6MjA5NTc2MTQxNn0.W_Mf6P3IGpgRy_0fKIGmvX6Px3RfBBxeak72XDyVt9A'
+        );
+
+        sb.auth.getSession().then(({ data: { session } }) => {
+            const authBtn = document.getElementById('nav-auth-btn');
+            if (session) {
+                const username = session.user.email.split('@')[0];
+                authBtn.innerHTML = `<div style="display:flex;align-items:center;gap:8px;"><div style="width:28px;height:28px;background:#00875A;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:'Inter',sans-serif;">${username[0].toUpperCase()}</div><span style="font-size:15px;color:#0a0a0a;font-family:'Inter',sans-serif;font-weight:500;">${username}</span></div>`;
+                authBtn.href = 'account.html';
+            }
+        });
+
+        function showComingSoon() {
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+    </script>
+
+</body>
+</html>

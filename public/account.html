@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account — Interview.ai</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="account.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">i</div>
+                <div class="logo-text">Interview<span>.ai</span></div>
+            </a>
+            <div class="nav-links">
+                <a href="practice.html">Practice</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="pricing.html" class="btn-primary">Upgrade to Pro</a>
+                <button class="btn-secondary" onclick="signOut()" style="cursor:pointer;border:none;font-family:inherit;font-size:15px;">Sign out</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="account-container">
+
+        <!-- Profile Card -->
+        <div class="account-header">
+            <div class="account-avatar" id="account-avatar">?</div>
+            <div class="account-info">
+                <h1 id="account-name">Loading...</h1>
+                <p id="account-email">Loading...</p>
+                <div class="account-badge" id="account-badge">Free Plan</div>
+            </div>
+            <a href="pricing.html" class="btn-primary">Upgrade to Pro →</a>
+        </div>
+
+        <!-- Stats -->
+        <div class="account-stats">
+            <div class="stat-card">
+                <div class="stat-value" id="total-interviews">0</div>
+                <div class="stat-label">Total Interviews</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="avg-score">—</div>
+                <div class="stat-label">Average Score</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="best-score">—</div>
+                <div class="stat-label">Best Score</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="interviews-today">0</div>
+                <div class="stat-label">Today's Interviews</div>
+            </div>
+        </div>
+
+        <!-- Interview History -->
+        <div class="account-section">
+            <h2>Interview History</h2>
+            <div id="interview-history" class="history-list">
+                <div class="history-empty">No interviews yet. <a href="practice.html">Start practicing!</a></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const sb = window.supabase.createClient(
+            'https://fnkbzqdajolhhjbebdcr.supabase.co',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZua2J6cWRham9saGhqYmViZGNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxODU0MTYsImV4cCI6MjA5NTc2MTQxNn0.W_Mf6P3IGpgRy_0fKIGmvX6Px3RfBBxeak72XDyVt9A'
+        );
+
+        async function loadAccount() {
+            const { data: { session } } = await sb.auth.getSession();
+            if (!session) {
+                window.location.href = 'auth.html';
+                return;
+            }
+
+            const user = session.user;
+            const username = user.email.split('@')[0];
+
+            document.getElementById('account-avatar').textContent = username[0].toUpperCase();
+            document.getElementById('account-name').textContent = username;
+            document.getElementById('account-email').textContent = user.email;
+
+            const { data: interviews, error } = await sb
+                .from('interviews')
+                .select('*')
+                .eq('user_id', user.id)
+                .order('created_at', { ascending: false });
+
+            if (interviews && interviews.length > 0) {
+                document.getElementById('total-interviews').textContent = interviews.length;
+
+                const scores = interviews.filter(i => i.avg_score).map(i => i.avg_score);
+                if (scores.length > 0) {
+                    const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
+                    document.getElementById('avg-score').textContent = avg.toFixed(1) + '/10';
+                    document.getElementById('best-score').textContent = Math.max(...scores).toFixed(1) + '/10';
+                }
+
+                const today = new Date().toISOString().split('T')[0];
+                const todayCount = interviews.filter(i => i.created_at.startsWith(today)).length;
+                document.getElementById('interviews-today').textContent = todayCount;
+
+                const historyEl = document.getElementById('interview-history');
+                historyEl.innerHTML = interviews.map(interview => {
+                    const date = new Date(interview.created_at).toLocaleDateString('en-US', {
+                        month: 'short', day: 'numeric', year: 'numeric'
+                    });
+                    const score = interview.avg_score ? interview.avg_score.toFixed(1) + '/10' : 'N/A';
+                    return `
+                        <div class="history-item">
+                            <div class="history-title">${interview.title}</div>
+                            <div class="history-meta">
+                                <span>${date}</span>
+                                <span class="history-score">⭐ ${score}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        async function signOut() {
+            await sb.auth.signOut();
+            window.location.href = 'index.html';
+        }
+
+        loadAccount();
+    </script>
+
+</body>
+</html>

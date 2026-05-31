@@ -1,0 +1,244 @@
+.pricing-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 120px 24px 80px;
+}
+
+.pricing-header {
+    text-align: center;
+    margin-bottom: 60px;
+    animation: fadeUp 0.6s ease both;
+}
+
+.pricing-header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    color: #0a0a0a;
+}
+
+.pricing-header p {
+    font-size: 20px;
+    color: #6e6e6e;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    animation: fadeUp 0.8s ease both;
+}
+
+.pricing-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 40px;
+    border: 1px solid #e8e8e8;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+}
+
+.pricing-card.featured {
+    border: 2px solid #00875A;
+    box-shadow: 0 20px 60px rgba(0, 135, 90, 0.15);
+}
+
+.plan-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #00875A;
+    color: #fff;
+    padding: 4px 16px;
+    border-radius: 980px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.plan-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: #6e6e6e;
+}
+
+.plan-price {
+    font-size: 56px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: #0a0a0a;
+}
+
+.plan-description {
+    font-size: 15px;
+    color: #6e6e6e;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.plan-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    margin-bottom: 8px;
+}
+
+.plan-features li {
+    font-size: 15px;
+    color: #0a0a0a;
+    line-height: 1.5;
+}
+
+.pricing-card .btn-primary {
+    text-align: center;
+    padding: 14px 24px;
+    border-radius: 980px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: block;
+    background: #00875A;
+    color: #fff;
+}
+
+.pricing-card .btn-primary:hover {
+    background: #00704A;
+    box-shadow: 0 8px 24px rgba(0, 135, 90, 0.3);
+    transform: scale(1.02);
+}
+
+.pricing-card .btn-secondary {
+    text-align: center;
+    padding: 14px 24px;
+    border-radius: 980px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: block;
+    background: #f0faf6;
+    color: #00875A;
+}
+
+.pricing-card .btn-secondary:hover {
+    background: #dcf5eb;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+.modal.hidden {
+    display: none !important;
+    pointer-events: none;
+}
+
+.modal-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 48px;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+    animation: fadeUp 0.3s ease both;
+    position: relative;
+    z-index: 1001;
+}
+
+.modal-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+}
+
+.modal-card h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+    color: #0a0a0a;
+}
+
+.modal-card p {
+    color: #6e6e6e;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.modal-card .btn-primary {
+    margin-bottom: 12px;
+    background: #00875A;
+    color: #fff;
+    padding: 14px 24px;
+    border-radius: 980px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    display: block;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.modal-card .btn-primary:hover {
+    background: #00704A;
+    box-shadow: 0 8px 24px rgba(0, 135, 90, 0.3);
+}
+
+.modal-maybe-later {
+    background: none;
+    border: none;
+    color: #6e6e6e;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 8px;
+    margin-top: 8px;
+    display: block;
+    width: 100%;
+    text-align: center;
+    transition: color 0.2s;
+}
+
+.modal-maybe-later:hover {
+    color: #00875A;
+}
+
+@media (max-width: 768px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-header h1 {
+        font-size: 36px;
+    }
+
+    .pricing-card {
+        padding: 32px 24px;
+    }
+}
