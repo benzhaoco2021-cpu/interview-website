@@ -239,8 +239,17 @@
                 // Update sidebar
                 document.getElementById('sidebar-avatar').textContent = username[0].toUpperCase();
                 document.getElementById('sidebar-username').textContent = username;
-                document.getElementById('sidebar-plan').textContent = 'Free Plan';
                 document.getElementById('sidebar-user').onclick = () => window.location.href = 'account.html';
+
+                // Check if Pro and update plan label
+                sb.from('profiles').select('is_pro').eq('id', session.user.id).single().then(({ data: profile }) => {
+                    const planEl = document.getElementById('sidebar-plan');
+                    if (profile && profile.is_pro) {
+                        planEl.textContent = '⭐ Pro Plan';
+                    } else {
+                        planEl.textContent = 'Free Plan';
+                    }
+                });
             } else {
                 upgradeBtn.style.display = 'none';
                 document.getElementById('sidebar-username').textContent = 'Guest';

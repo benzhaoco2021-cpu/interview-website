@@ -277,20 +277,31 @@ async function startInterview(detail3) {
     hideAll();
     document.getElementById('loading').classList.remove('hidden');
 
-    // Check per-account daily limit if logged in
+    // Check per-account daily limit if logged in (Pro users skip the limit)
     const { data: { session: authSession } } = await sb.auth.getSession();
     if (authSession) {
-        const today = new Date().toISOString().split('T')[0];
-        const { count } = await sb
-            .from('interviews')
-            .select('*', { count: 'exact', head: true })
-            .eq('user_id', authSession.user.id)
-            .gte('created_at', today);
+        // Check if user is Pro
+        const { data: profile } = await sb
+            .from('profiles')
+            .select('is_pro')
+            .eq('id', authSession.user.id)
+            .single();
 
-        if (count !== null && count >= 3) {
-            document.getElementById('loading').classList.add('hidden');
-            document.getElementById('paywall').classList.remove('hidden');
-            return;
+        const isPro = profile && profile.is_pro;
+
+        if (!isPro) {
+            const today = new Date().toISOString().split('T')[0];
+            const { count } = await sb
+                .from('interviews')
+                .select('*', { count: 'exact', head: true })
+                .eq('user_id', authSession.user.id)
+                .gte('created_at', today);
+
+            if (count !== null && count >= 3) {
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('paywall').classList.remove('hidden');
+                return;
+            }
         }
     }
 

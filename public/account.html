@@ -88,7 +88,18 @@
             document.getElementById('account-avatar').textContent = username[0].toUpperCase();
             document.getElementById('account-name').textContent = username;
             document.getElementById('account-email').textContent = user.email;
+            // Check if Pro and update badge
+            const { data: profile } = await sb
+                .from('profiles')
+                .select('is_pro')
+                .eq('id', user.id)
+                .single();
 
+            if (profile && profile.is_pro) {
+                document.getElementById('account-badge').textContent = '⭐ Pro Plan';
+                const upgradeBtn = document.querySelector('.account-header .btn-primary');
+                if (upgradeBtn) upgradeBtn.style.display = 'none';
+            }
             const { data: interviews, error } = await sb
                 .from('interviews')
                 .select('*')
