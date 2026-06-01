@@ -70,42 +70,44 @@
     <script>
         const sb = window.supabase.createClient(
             'https://fnkbzqdajolhhjbebdcr.supabase.co',
-            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZua2J6cWRham9saGhqYmViZGNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxODU0MTYsImV4cCI6MjA5NTc2MTQxNn0.W_Mf6P3IGpgRy_0fKIGmvX6Px3RfBBxeak72XDyVt9A',
-            {
-                auth: {
-                    persistSession: true,
-                    autoRefreshToken: true,
-                    detectSessionInUrl: true,
-                    lock: async (name, acquireTimeout, fn) => await fn()
-                }
-            }
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZua2J6cWRham9saGhqYmViZGNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxODU0MTYsImV4cCI6MjA5NTc2MTQxNn0.W_Mf6P3IGpgRy_0fKIGmvX6Px3RfBBxeak72XDyVt9A'
         );
 
-        sb.auth.onAuthStateChange(async (event, session) => {
+        async function checkProStatus() {
+            // Read session straight from storage (reliable, never hangs)
+            const key = Object.keys(localStorage).find(k => k.includes('auth-token'));
+            if (!key) return; // not logged in
+
+            let sess;
+            try {
+                sess = JSON.parse(localStorage.getItem(key));
+            } catch {
+                return;
+            }
+            if (!sess || !sess.user) return;
+
+            const username = sess.user.email.split('@')[0];
+
+            // Update navbar
             const authBtn = document.getElementById('nav-auth-btn');
-            if (session) {
-                const username = session.user.email.split('@')[0];
+            if (authBtn) {
                 authBtn.innerHTML = `<div style="display:flex;align-items:center;gap:8px;"><div style="width:28px;height:28px;background:#00875A;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:'Inter',sans-serif;">${username[0].toUpperCase()}</div><span style="font-size:15px;color:#0a0a0a;font-family:'Inter',sans-serif;font-weight:500;">${username}</span></div>`;
                 authBtn.href = 'account.html';
+            }
 
-                try {
-                    const { data: profile } = await sb
-                        .from('profiles')
-                        .select('is_pro')
-                        .eq('id', session.user.id)
-                        .single();
+            // Check Pro status (plain select, no .single())
+            const { data } = await sb.from('profiles').select('is_pro').eq('id', sess.user.id);
+            const isPro = data && data.length > 0 && data[0].is_pro;
 
-                    if (profile && profile.is_pro) {
-                        const proBtn = document.querySelector('.pricing-card.featured .btn-primary');
-                        if (proBtn) {
-                            proBtn.outerHTML = '<div style="text-align:center;padding:14px;background:#f0faf6;border:1px solid #a7f3d0;border-radius:980px;color:#00875A;font-weight:600;font-family:Inter,sans-serif;">⭐ You own Pro!</div>';
-                        }
-                    }
-                } catch (err) {
-                    // not pro, leave the buy button as-is
+            if (isPro) {
+                const proBtn = document.querySelector('.pricing-card.featured .btn-primary');
+                if (proBtn) {
+                    proBtn.outerHTML = '<div style="text-align:center;padding:14px;background:#f0faf6;border:1px solid #a7f3d0;border-radius:980px;color:#00875A;font-weight:600;font-family:Inter,sans-serif;">⭐ You own Pro!</div>';
                 }
             }
-        });
+        }
+
+        checkProStatus();
     </script>
 
 </body>
