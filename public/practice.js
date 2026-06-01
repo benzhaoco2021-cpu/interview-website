@@ -3,6 +3,13 @@ const sb = window.supabase.createClient(
     'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZua2J6cWRham9saGhqYmViZGNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxODU0MTYsImV4cCI6MjA5NTc2MTQxNn0.W_Mf6P3IGpgRy_0fKIGmvX6Px3RfBBxeak72XDyVt9A'
 );
 
+// Track the current session reliably (getSession can hang, so we use this instead)
+let currentAuthSession = null;
+sb.auth.onAuthStateChange((event, session) => {
+    currentAuthSession = session;
+    renderSidebar();
+});
+
 let interviewType = '';
 let context = '';
 let currentQuestion = '';
@@ -26,9 +33,10 @@ let sidebarHistory = [];
 
 async function renderSidebar() {
     const list = document.getElementById('sidebar-list');
+    if (!list) return;
 
     // Decide source: database if logged in, localStorage if not
-    const { data: { session } } = await sb.auth.getSession();
+    const session = currentAuthSession;
 
     if (session) {
         // Logged in → load from database
@@ -41,7 +49,6 @@ async function renderSidebar() {
 
             if (error) throw error;
 
-            // Map database rows into the same shape the sidebar expects
             sidebarHistory = (data || []).map(row => ({
                 type: row.type,
                 title: row.title,
@@ -278,7 +285,7 @@ async function startInterview(detail3) {
     document.getElementById('loading').classList.remove('hidden');
 
     // Check per-account daily limit if logged in (Pro users skip the limit)
-    const { data: { session: authSession } } = await sb.auth.getSession();
+    const authSession = currentAuthSession;
     if (authSession) {
         // Check if user is Pro
         const { data: profile } = await sb
@@ -494,7 +501,7 @@ document.addEventListener('keydown', (e) => {
 // Save interview to Supabase if logged in
 async function saveToDatabase(session) {
     try {
-        const { data: { session: authSession } } = await sb.auth.getSession();
+        const authSession = currentAuthSession;
         if (!authSession) return;
 
         await sb.from('interviews').insert({
@@ -511,10 +518,5 @@ async function saveToDatabase(session) {
     }
 }
 
-// Wait for auth to be ready, then render the sidebar
-sb.auth.onAuthStateChange(() => {
-    renderSidebar();
-});
-
-// Also render once on load (covers the logged-out case)
+// Initial render (logged-out case); onAuthStateChange handles the logged-in case
 renderSidebar();

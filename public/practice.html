@@ -21,7 +21,7 @@
             <div class="nav-links">
                 <a href="index.html">Home</a>
                 <a href="pricing.html">Pricing</a>
-                <a href="pricing.html" class="btn-primary">Upgrade to Pro</a>
+                <a href="pricing.html" class="btn-primary" id="nav-upgrade-btn">Upgrade to Pro</a>
             </div>
         </div>
     </nav>
@@ -30,7 +30,7 @@
     <div class="app-layout">
 
         <!-- Sidebar -->
-       <div class="sidebar" id="sidebar">
+        <div class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <button class="new-interview-btn" onclick="startNewInterview()">
                     <span>✏️</span> New Interview
@@ -217,45 +217,48 @@
     </div>
 
     <script src="practice.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        const sb = window.supabase.createClient(
-            'https://fnkbzqdajolhhjbebdcr.supabase.co',
-            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZua2J6cWRham9saGhqYmViZGNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxODU0MTYsImV4cCI6MjA5NTc2MTQxNn0.W_Mf6P3IGpgRy_0fKIGmvX6Px3RfBBxeak72XDyVt9A'
-        );
-
-        sb.auth.getSession().then(({ data: { session } }) => {
-            const authBtn = document.getElementById('nav-auth-btn');
+        // Reuse the `sb` client and `currentAuthSession` from practice.js
+        async function updateSidebarUser(session) {
+            const usernameEl = document.getElementById('sidebar-username');
+            const planEl = document.getElementById('sidebar-plan');
+            const avatarEl = document.getElementById('sidebar-avatar');
+            const userEl = document.getElementById('sidebar-user');
             const upgradeBtn = document.getElementById('nav-upgrade-btn');
+
             if (session) {
                 const username = session.user.email.split('@')[0];
+                avatarEl.textContent = username[0].toUpperCase();
+                usernameEl.textContent = username;
+                userEl.onclick = () => window.location.href = 'account.html';
 
-                // Update navbar
-                authBtn.textContent = '👤 ' + username;
-                authBtn.href = 'account.html';
-                authBtn.style.fontWeight = '600';
-                authBtn.style.color = '#00875A';
+                try {
+                    const { data: profile } = await sb
+                        .from('profiles')
+                        .select('is_pro')
+                        .eq('id', session.user.id)
+                        .single();
 
-                // Update sidebar
-                document.getElementById('sidebar-avatar').textContent = username[0].toUpperCase();
-                document.getElementById('sidebar-username').textContent = username;
-                document.getElementById('sidebar-user').onclick = () => window.location.href = 'account.html';
-
-                // Check if Pro and update plan label
-                sb.from('profiles').select('is_pro').eq('id', session.user.id).single().then(({ data: profile }) => {
-                    const planEl = document.getElementById('sidebar-plan');
                     if (profile && profile.is_pro) {
                         planEl.textContent = '⭐ Pro Plan';
+                        if (upgradeBtn) upgradeBtn.style.display = 'none';
                     } else {
                         planEl.textContent = 'Free Plan';
                     }
-                });
+                } catch (err) {
+                    planEl.textContent = 'Free Plan';
+                }
             } else {
-                upgradeBtn.style.display = 'none';
-                document.getElementById('sidebar-username').textContent = 'Guest';
-                document.getElementById('sidebar-plan').textContent = 'Not signed in';
-                document.getElementById('sidebar-user').onclick = () => window.location.href = 'auth.html';
+                avatarEl.textContent = '?';
+                usernameEl.textContent = 'Guest';
+                planEl.textContent = 'Not signed in';
+                userEl.onclick = () => window.location.href = 'auth.html';
             }
+        }
+
+        // Fire whenever auth state is known (this fires reliably, unlike getSession)
+        sb.auth.onAuthStateChange((event, session) => {
+            updateSidebarUser(session);
         });
     </script>
 </body>

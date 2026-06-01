@@ -7,6 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="pricing.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -64,45 +65,46 @@
             </div>
 
         </div>
-
-        <div id="modal" class="modal hidden">
-            <div class="modal-card">
-                <div class="modal-icon">🚀</div>
-                <h2>Coming Soon!</h2>
-                <p>We're working on payments! Join our Discord to get notified when Pro launches and get an exclusive early bird discount!</p>
-                <a href="https://discord.gg/Puc95P7f" class="btn-primary">Join Discord →</a>
-                <button onclick="closeModal()" class="modal-maybe-later">Maybe later</button>
-            </div>
-        </div>
-
     </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const sb = window.supabase.createClient(
             'https://fnkbzqdajolhhjbebdcr.supabase.co',
-            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZua2J6cWRham9saGhqYmViZGNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxODU0MTYsImV4cCI6MjA5NTc2MTQxNn0.W_Mf6P3IGpgRy_0fKIGmvX6Px3RfBBxeak72XDyVt9A'
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZua2J6cWRham9saGhqYmViZGNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxODU0MTYsImV4cCI6MjA5NTc2MTQxNn0.W_Mf6P3IGpgRy_0fKIGmvX6Px3RfBBxeak72XDyVt9A',
+            {
+                auth: {
+                    persistSession: true,
+                    autoRefreshToken: true,
+                    detectSessionInUrl: true,
+                    lock: async (name, acquireTimeout, fn) => await fn()
+                }
+            }
         );
 
-        sb.auth.getSession().then(({ data: { session } }) => {
+        sb.auth.onAuthStateChange(async (event, session) => {
             const authBtn = document.getElementById('nav-auth-btn');
             if (session) {
                 const username = session.user.email.split('@')[0];
                 authBtn.innerHTML = `<div style="display:flex;align-items:center;gap:8px;"><div style="width:28px;height:28px;background:#00875A;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:'Inter',sans-serif;">${username[0].toUpperCase()}</div><span style="font-size:15px;color:#0a0a0a;font-family:'Inter',sans-serif;font-weight:500;">${username}</span></div>`;
                 authBtn.href = 'account.html';
+
+                try {
+                    const { data: profile } = await sb
+                        .from('profiles')
+                        .select('is_pro')
+                        .eq('id', session.user.id)
+                        .single();
+
+                    if (profile && profile.is_pro) {
+                        const proBtn = document.querySelector('.pricing-card.featured .btn-primary');
+                        if (proBtn) {
+                            proBtn.outerHTML = '<div style="text-align:center;padding:14px;background:#f0faf6;border:1px solid #a7f3d0;border-radius:980px;color:#00875A;font-weight:600;font-family:Inter,sans-serif;">⭐ You own Pro!</div>';
+                        }
+                    }
+                } catch (err) {
+                    // not pro, leave the buy button as-is
+                }
             }
-        });
-
-        function showComingSoon() {
-            document.getElementById('modal').classList.remove('hidden');
-        }
-
-        function closeModal() {
-            document.getElementById('modal').classList.add('hidden');
-        }
-
-        document.getElementById('modal').addEventListener('click', function(e) {
-            if (e.target === this) closeModal();
         });
     </script>
 
